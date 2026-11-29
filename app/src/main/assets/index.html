@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عربيتي PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif;padding:16px}
+header{text-align:center;color:#d6ad45;font-size:27px;font-weight:bold;padding:15px}
+h3{color:#d6ad45;margin:8px 0 14px}
+.card{background:#202020;border:1px solid #454545;border-radius:14px;padding:15px;margin:12px 0}
+input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:9px;border:1px solid #555;background:#303030;color:white;font-size:16px}
+button{background:#bd9231;color:#111;font-weight:bold;border:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.value{font-size:23px;color:#e5bd59;font-weight:bold}
+.item{border-bottom:1px solid #444;padding:10px 0}
+.small{font-size:13px;color:#bbb}
+</style>
+</head>
+<body>
+<header>🚘 عربيتي PRO</header>
+
+<div class="card">
+<h3>بيانات السيارة</h3>
+<input id="car" placeholder="اسم السيارة">
+<input id="plate" placeholder="رقم السيارة">
+<button onclick="saveCar()">حفظ بيانات السيارة</button>
+<div id="carInfo" class="small"></div>
+</div>
+
+<div class="grid">
+<div class="card"><div class="small">دخل اليوم</div><div class="value" id="income">0 ج.م</div></div>
+<div class="card"><div class="small">مصروفات اليوم</div><div class="value" id="expenses">0 ج.م</div></div>
+</div>
+
+<div class="card">
+<h3>تسجيل دخل أو مصروف</h3>
+<select id="kind"><option value="income">دخل</option><option value="expense">مصروف</option></select>
+<input id="amount" type="number" placeholder="المبلغ بالجنيه">
+<input id="note" placeholder="البيان">
+<button onclick="addMoney()">حفظ العملية</button>
+</div>
+
+<div class="card">
+<h3>تسجيل تفويلة</h3>
+<select id="fuel"><option>بنزين</option><option>غاز</option></select>
+<input id="meter" type="number" placeholder="قراءة العداد بالكيلومتر">
+<input id="liters" type="number" placeholder="عدد اللترات أو كمية الغاز">
+<input id="fuelCost" type="number" placeholder="التكلفة بالجنيه">
+<input id="volt" placeholder="الفولت (اختياري)">
+<button onclick="addFuel()">حفظ التفويلة</button>
+<div id="fuelList"></div>
+</div>
+
+<div class="card">
+<h3>الصيانة وتغيير الزيت</h3>
+<input id="service" placeholder="نوع الصيانة أو الخدمة">
+<input id="serviceCost" type="number" placeholder="التكلفة بالجنيه">
+<input id="serviceDate" type="date">
+<button onclick="addService()">حفظ الصيانة</button>
+<div id="serviceList"></div>
+</div>
+
+<div class="card">
+<h3>سجل العمليات</h3>
+<div id="moneyList"></div>
+</div>
+
+<script>
+const get=(k)=>JSON.parse(localStorage.getItem(k)||"[]");
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const money=n=>Number(n||0).toLocaleString("ar-EG")+" ج.م";
+function saveCar(){
+localStorage.setItem("car",document.getElementById("car").value);
+localStorage.setItem("plate",document.getElementById("plate").value);
+render();
+}
+function addMoney(){
+let a=Number(amount.value);
+if(a<=0)return alert("اكتب مبلغ صحيح");
+let x=get("money");
+x.unshift({kind:kind.value,amount:a,note:note.value,date:new Date().toLocaleDateString("ar-EG")});
+put("money",x);amount.value="";note.value="";render();
+}
+function addFuel(){
+if(!meter.value||!fuelCost.value)return alert("اكتب قراءة العداد والتكلفة");
+let x=get("fuel");
+x.unshift({fuel:fuel.value,meter:Number(meter.value),liters:liters.value,cost:Number(fuelCost.value),volt:volt.value,date:new Date().toLocaleDateString("ar-EG")});
+put("fuel",x);meter.value="";liters.value="";fuelCost.value="";volt.value="";render();
+}
+function addService(){
+if(!service.value)return alert("اكتب نوع الصيانة");
+let x=get("service");
+x.unshift({name:service.value,cost:Number(serviceCost.value||0),date:serviceDate.value});
+put("service",x);service.value="";serviceCost.value="";serviceDate.value="";render();
+}
+function del(k,i){
+let x=get(k);x.splice(i,1);put(k,x);render();
+}
+function render(){
+let m=get("money"),today=new Date().toLocaleDateString("ar-EG");
+let inc=m.filter(x=>x.kind==="income"&&x.date===today).reduce((s,x)=>s+x.amount,0);
+let exp=m.filter(x=>x.kind==="expense"&&x.date===today).reduce((s,x)=>s+x.amount,0);
+income.textContent=money(inc);expenses.textContent=money(exp);
+carInfo.textContent=(localStorage.getItem("car")||"لم يتم تسجيل السيارة")+" - "+(localStorage.getItem("plate")||"");
+car.value=localStorage.getItem("car")||"";
+plate.value=localStorage.getItem("plate")||"";
+moneyList.innerHTML=m.map((x,i)=>`<div class="item">${x.kind==="income"?"دخل":"مصروف"}: ${money(x.amount)} - ${x.note} <span class="small">${x.date}</span><button onclick="del('money',${i})">حذف</button></div>`).join("")||"لا توجد عمليات";
+let f=get("fuel");
+fuelList.innerHTML=f.map((x,i)=>`<div class="item">${x.fuel} | العداد: ${x.meter} كم | التكلفة: ${money(x.cost)} | الكمية: ${x.liters||"-"} | فولت: ${x.volt||"-"}<div class="small">${x.date}</div><button onclick="del('fuel',${i})">حذف</button></div>`).join("")||"لا توجد تفويلات";
+let s=get("service");
+serviceList.innerHTML=s.map((x,i)=>`<div class="item">${x.name} | ${money(x.cost)} | ${x.date}<button onclick="del('service',${i})">حذف</button></div>`).join("")||"لا توجد صيانات";
+}
+render();
+</script>
+</body>
+</html>
