@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b38"><title>عربيتي PRO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071b38;color:#f4f7ff;font-family:Arial,sans-serif;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:24px;font-weight:bold;color:#fff}.tag{color:#8ebaff;font-size:12px}
+.car{margin:16px 0;background:linear-gradient(135deg,#123c70,#08172d);border:1px solid #28558b;border-radius:20px;padding:16px}
+.carimg{height:110px;border-radius:14px;background:linear-gradient(120deg,#152b49,#09182b);display:grid;place-items:center;color:#ff626b;font-size:38px}
+select,input,button{font:inherit;border-radius:11px;padding:12px;border:1px solid #355477;background:#102947;color:white;width:100%;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{background:#102947;border:1px solid #29496b;border-radius:15px;padding:12px}.tile small{color:#9eb5d0}.tile b{display:block;font-size:18px;margin-top:8px}
+h3{margin:20px 0 8px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.primary{background:#1766b5;border:0}.danger{background:#7c2d3a}
+.item{padding:10px;border-bottom:1px solid #29435f;color:#dbe8f8}.muted{color:#9eb5d0;font-size:12px}
+</style></head><body>
+<header><div><div class="brand">عربيتي <span style="color:#65b5ff">PRO</span></div><div class="tag">إدارة العربية والدخل والصيانة</div></div><b>🚘</b></header>
+<section class="car"><div class="carimg">BYD</div><div class="grid" style="grid-template-columns:1fr 1fr">
+<div><label>الماركة</label><select id="make"><option>BYD</option><option>BMW</option><option>Mercedes</option><option>Toyota</option><option>Hyundai</option><option>Kia</option><option>Nissan</option><option>أخرى</option></select></div>
+<div><label>الموديل</label><input id="model" placeholder="مثال: F3"></div></div>
+<label>سنة الصنع</label><input id="year" type="number" placeholder="2022"><button class="primary" onclick="saveCar()">حفظ بيانات العربية</button></section>
+<div class="grid"><div class="tile"><small>إجمالي الدخل</small><b id="income">0 ج.م</b></div><div class="tile"><small>المصروفات</small><b id="expense">0 ج.م</b></div><div class="tile"><small>صافي المكسب</small><b id="net">0 ج.م</b></div></div>
+<h3>إضافة عملية</h3><div class="actions"><button class="primary" onclick="add('دخل')">＋ تسجيل دخل</button><button class="danger" onclick="add('مصروف')">－ تسجيل مصروف</button></div>
+<h3>سجل اليوم</h3><input id="day" type="date"><div id="records" class="item">لا توجد عمليات مسجلة</div>
+<h3>الصيانة القادمة</h3><input id="maintName" placeholder="نوع الصيانة: زيت / فلتر / فرامل"><input id="maintKm" type="number" placeholder="تغيير عند كام كيلومتر؟"><button class="primary" onclick="addMaintenance()">حفظ موعد الصيانة</button><div id="maintList" class="item">لا توجد مواعيد صيانة</div>
+<p class="muted">بياناتك محفوظة على هذا الجهاز. خذ نسخة احتياطية من بياناتك بانتظام.</p>
+<script>
+const $=id=>document.getElementById(id);
+let tx=JSON.parse(localStorage.tx||'[]'), maint=JSON.parse(localStorage.maint||'[]');
+$('day').value=new Date().toISOString().slice(0,10);
+function save(){localStorage.tx=JSON.stringify(tx);localStorage.maint=JSON.stringify(maint);render()}
+function saveCar(){localStorage.car=JSON.stringify({make:$('make').value,model:$('model').value,year:$('year').value});alert('تم حفظ بيانات العربية')}
+function add(type){let amount=prompt('اكتب المبلغ بالجنيه:');if(!amount||isNaN(+amount)||+amount<=0)return;let note=prompt('ملاحظة (اختياري):')||'';tx.push({id:Date.now(),type,amount:+amount,note,date:$('day').value});save()}
+function render(){let day=$('day').value, rows=tx.filter(x=>x.date===day),inc=rows.filter(x=>x.type==='دخل').reduce((a,x)=>a+x.amount,0),exp=rows.filter(x=>x.type==='مصروف').reduce((a,x)=>a+x.amount,0);$('income').textContent=inc.toLocaleString()+' ج.م';$('expense').textContent=exp.toLocaleString()+' ج.م';$('net').textContent=(inc-exp).toLocaleString()+' ج.م';$('records').innerHTML=rows.length?rows.map(x=>`<div class="item">${x.type} — ${x.amount.toLocaleString()} ج.م <span class="muted">${x.note}</span> <button onclick="editTx(${x.id})">تعديل</button><button class="danger" onclick="delTx(${x.id})">حذف</button></div>`).join(''):'لا توجد عمليات مسجلة';$('maintList').innerHTML=maint.length?maint.map(x=>`<div class="item">${x.name} — عند ${x.km} كم</div>`).join(''):'لا توجد مواعيد صيانة'}
+function editTx(id){let x=tx.find(t=>t.id===id),a=prompt('المبلغ الجديد',x.amount);if(a&&+a>0){x.amount=+a;x.note=prompt('الملاحظة',x.note)||'';save()}}
+function delTx(id){if(confirm('حذف العملية؟')){tx=tx.filter(x=>x.id!==id);save()}}
+function addMaintenance(){let name=$('maintName').value,km=+$('maintKm').value;if(!name||!km)return alert('اكتب نوع الصيانة والكيلومترات');maint.push({name,km});$('maintName').value='';$('maintKm').value='';save()}
+$('day').addEventListener('change',render);render();
+let car=JSON.parse(localStorage.car||'null');if(car){$('make').value=car.make;$('model').value=car.model;$('year').value=car.year}
+</script></body></html>
