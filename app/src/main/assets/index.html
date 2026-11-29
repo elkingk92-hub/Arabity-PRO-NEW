@@ -2,243 +2,157 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101115">
 <title>عربيتي PRO</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101114;color:#f7f7f7;font-family:Arial,sans-serif;padding:12px 12px 90px}
-header{background:#1c1d21;border-radius:15px;padding:17px 12px;text-align:center;font-size:23px;font-weight:bold;position:relative;margin-bottom:12px}
-header span{color:#f3c928}
-.card{background:#202126;border:1px solid #303138;border-radius:14px;padding:14px;margin:11px 0;box-shadow:0 3px 9px #0005}
-h3{font-size:19px;margin:3px 0 13px;color:#fff}
-.gold{color:#f5ca29}
-input,select{width:100%;padding:14px;margin:5px 0;border-radius:9px;border:1px solid #42434b;background:#292a30;color:white;font-size:16px;outline:none}
-button{border:0;border-radius:8px;padding:10px 13px;font-size:14px;font-weight:bold;cursor:pointer}
-.mainbtn{width:100%;background:#f4c928;color:#171717;font-size:17px;margin-top:8px;padding:12px}
-.edit{background:#292a30;color:#f4ce37;border:1px solid #a68c35;margin:3px}
-.del{background:#292a30;color:#f4ce37;border:1px solid #a68c35;margin:3px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.stat{background:#202126;border:1px solid #33343b;border-radius:13px;padding:13px;text-align:center}
-.stat small{color:#aaa;font-size:13px}
-.stat strong{display:block;color:#f5ca29;font-size:23px;margin-top:8px}
-.bigvalue{text-align:center;font-size:32px;color:#f5ca29;font-weight:bold;padding:10px}
-.item{background:#292a30;border-radius:10px;padding:10px;margin:8px 0;border-bottom:1px solid #444}
-.itemtext{font-size:14px;line-height:1.8}
-.actions{display:flex;gap:5px;margin-top:6px}
-.actions button{flex:1}
-.sectiontitle{display:flex;align-items:center;justify-content:space-between}
-.muted{color:#aaa;font-size:12px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#1b1c21;border-top:1px solid #393a40;display:flex;justify-content:space-around;padding:9px 4px;z-index:5}
-.bottom button{background:transparent;color:#bbb;font-size:12px;padding:7px 5px}
-.bottom button.active{color:#f5ca29}
-.hidden{display:none}
+:root{--bg:#101115;--panel:#1d1f24;--panel2:#25272d;--gold:#f6ca27;--gold2:#b99a32;--line:#30323a;--white:#f7f7f8;--muted:#b8b8bd;--red:#e66b6b;--green:#38c879}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,"Noto Sans Arabic",sans-serif;padding:0 0 calc(82px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}
+.top{height:66px;background:#191a1f;display:flex;align-items:center;gap:8px;padding:0 13px;position:sticky;top:0;z-index:5;box-shadow:0 2px 9px #0006}
+.top button{border:0;background:none;color:var(--gold);font-size:25px;width:38px;height:42px}.brand{flex:1;text-align:center;font-size:20px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:650px;margin:auto;padding:0 12px}.card{background:var(--panel);border:1px solid #292b32;border-radius:15px;padding:13px;margin:11px 0;box-shadow:0 3px 10px #0003}
+.hero{padding:12px 14px;text-align:center}.eyebrow{display:block;text-align:right}.pill{display:inline-block;background:var(--gold);color:#161616;border-radius:6px;padding:4px 8px;font-weight:bold;font-size:12px}.amount{font-size:39px;font-weight:900;color:var(--gold);margin:6px 0 10px;border-bottom:1px solid #45464b;padding-bottom:9px}
+.actions{display:flex;justify-content:center;gap:9px}.btn{background:transparent;border:1px solid var(--gold2);color:var(--gold);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:bold;min-height:35px}.btn:active,.primary:active{transform:scale(.98)}.primary{width:100%;background:var(--gold);color:#171717;border:0;border-radius:9px;padding:12px;font-weight:900;font-size:16px;min-height:44px}.danger{border-color:#945050;color:#ff9a9a}
+.heading{display:flex;align-items:center;justify-content:center;position:relative;margin:0 0 8px;font-size:20px;font-weight:900}.heading .ico{position:absolute;right:0;color:var(--gold);font-size:23px}.sub{font-size:13px;color:#e0e0e2;line-height:1.8;text-align:center}
+.rowitem{border-top:1px solid #383a41;padding:9px 0 1px;margin-top:8px}.rowitem:first-child{border-top:0}.rowmain{font-size:14px;font-weight:bold;line-height:1.8}.rowmeta{font-size:11px;color:var(--muted);margin-top:3px}.rowactions{display:flex;gap:7px;justify-content:flex-start;margin-top:7px}.rowactions .btn{min-width:75px;padding:5px 9px}
+.entry{background:var(--panel2);border:1px solid #343640;border-radius:11px;padding:11px;margin:8px 0}.entrytitle{font-weight:bold;font-size:14px;line-height:1.7}.entrydetails{font-size:12px;line-height:1.9;color:#ddd}.entrydate{font-size:11px;color:var(--muted);margin-top:4px}.entryactions{display:flex;gap:8px;margin-top:9px}.entryactions .btn{flex:1}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:13px}.field{width:100%;background:#292b31;color:white;border:1px solid #494b53;border-radius:9px;padding:12px;margin:5px 0;min-height:44px;outline:none}.field:focus{border-color:var(--gold)}.field::placeholder{color:#a3a4aa}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#191a20;border-top:1px solid #383a40;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
+.bottom button{background:none;border:0;color:#b8b9bf;font-size:12px;padding:4px 1px;display:flex;flex-direction:column;align-items:center;gap:3px}.bottom button span{font-size:21px}.bottom button.active{color:var(--gold);font-weight:bold}
+.page{display:none}.page.active{display:block}.modalback{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:flex-end;justify-content:center;padding:10px}.modalback.show{display:flex}.modal{width:100%;max-width:620px;max-height:88vh;overflow:auto;background:#202229;border:1px solid #555;border-radius:17px;padding:16px}.modal h3{margin:0 0 10px;color:var(--gold);font-size:19px}.modalbuttons{display:flex;gap:8px;margin-top:9px}.modalbuttons button{flex:1}.toast{display:none;position:fixed;top:75px;left:50%;transform:translateX(-50%);z-index:50;background:#292b31;border:1px solid var(--gold2);border-radius:9px;padding:10px 15px;font-size:13px;max-width:90%;text-align:center}
+.cycle{background:#25251f;border:1px solid #665522;border-radius:10px;padding:11px;margin-top:9px;font-size:13px;line-height:2}
+@media(min-width:560px){.wrap{padding:0 18px}.amount{font-size:43px}}
 </style>
 </head>
 <body>
-
-<header>🚘 عربيتي <span>PRO</span></header>
-
+<header class="top">
+<button aria-label="القائمة" onclick="openQuickMenu()">☰</button>
+<div class="brand" id="brandTitle">عربيتي - سيارتي</div>
+<button aria-label="الإشعارات" onclick="notify()">♟</button>
+</header>
+<main class="wrap">
+<section id="home" class="page active">
+<div class="card hero">
+<div class="eyebrow"><span class="pill">🟢 دخل اليوم</span></div>
+<div class="amount" id="todayIncome">٠ ج.م</div>
+<div class="actions"><button class="btn" onclick="editLatestIncome()">✎ تعديل</button><button class="btn danger" onclick="deleteLatestIncome()">▤ حذف</button></div>
+<div style="margin-top:8px"><button class="btn" onclick="openMoneyForm('income')">＋ إضافة دخل</button></div>
+</div>
 <div class="card">
-<div class="sectiontitle"><h3>🚗 بيانات السيارة</h3></div>
-<input id="car" placeholder="اسم السيارة - مثال BYD">
-<input id="plate" placeholder="رقم السيارة">
-<button class="mainbtn" onclick="saveCar()">حفظ بيانات السيارة</button>
-<div class="muted" id="carInfo"></div>
+<div class="heading"><span class="ico">🛢️</span>فولت غاز</div>
+<div id="homeGas"></div>
+<button class="btn primary" onclick="openFuelForm('غاز')">＋ إضافة فولت غاز</button>
 </div>
-
-<div class="grid">
-<div class="stat"><small>دخل اليوم</small><strong id="income">0 ج.م</strong></div>
-<div class="stat"><small>مصروفات اليوم</small><strong id="expenses">0 ج.م</strong></div>
-</div>
-
 <div class="card">
-<h3>💰 تسجيل دخل أو مصروف</h3>
-<select id="kind">
-<option value="income">دخل</option>
-<option value="expense">مصروف</option>
-</select>
-<input id="amount" type="number" placeholder="المبلغ بالجنيه">
-<input id="note" placeholder="البيان">
-<button class="mainbtn" onclick="addMoney()">حفظ العملية</button>
-<div id="moneyList"></div>
+<div class="heading"><span class="ico">⛽</span>فولت بنزين</div>
+<div id="homePetrol"></div>
+<button class="btn primary" onclick="openFuelForm('بنزين')">＋ إضافة فولت بنزين</button>
 </div>
-
 <div class="card">
-<h3>🛢️ فولت غاز</h3>
-<input id="gasMeter" type="number" placeholder="قراءة العداد بالكيلومتر">
-<input id="gasCost" type="number" placeholder="تكلفة فولت الغاز بالجنيه">
-<input id="gasVolt" placeholder="الفولت (اختياري)">
-<button class="mainbtn" onclick="addFuel('غاز')">حفظ فولت الغاز</button>
-<div id="gasList"></div>
+<div class="heading"><span class="ico">🧾</span>مصاريف اليوم</div>
+<div id="homeExpenses"></div>
+<button class="btn primary" onclick="openMoneyForm('expense')">＋ إضافة مصروف</button>
 </div>
-
 <div class="card">
-<h3>⛽ فولت بنزين</h3>
-<input id="petrolMeter" type="number" placeholder="قراءة العداد بالكيلومتر">
-<input id="petrolLiters" type="number" placeholder="عدد اللترات">
-<input id="petrolCost" type="number" placeholder="تكلفة البنزين بالجنيه">
-<button class="mainbtn" onclick="addFuel('بنزين')">حفظ فولت البنزين</button>
-<div id="petrolList"></div>
+<div class="heading"><span class="ico">🧮</span>حساب الدورة من التفويلة للتفويلة</div>
+<div class="sub">احسب المسافة والتكلفة واستهلاك الوقود بين آخر تفويلتين من نفس النوع</div>
+<select class="field" id="cycleType"><option value="غاز">غاز</option><option value="بنزين">بنزين</option></select>
+<button class="primary" onclick="calculateCycle()">احسب الدورة</button><div id="cycleResult"></div>
 </div>
-
 <div class="card">
-<h3>🧮 حساب الدورة من التفويلة للتفويلة</h3>
-<p class="muted">احسب المسافة والتكلفة بين آخر تفويلتين من نفس النوع</p>
-<button class="mainbtn" onclick="calculateCycle()">احسب الدورة</button>
-<div id="cycleResult" class="item hidden"></div>
+<div class="heading"><span class="ico">🔧</span>الصيانة</div>
+<div id="homeServices"></div>
+<button class="btn primary" onclick="openServiceForm()">＋ إضافة صيانة</button>
 </div>
-
 <div class="card">
-<h3>🔧 الصيانة وتغيير الزيت</h3>
-<input id="service" placeholder="نوع الصيانة أو الخدمة">
-<input id="serviceCost" type="number" placeholder="التكلفة بالجنيه">
-<input id="serviceDate" type="date">
-<button class="mainbtn" onclick="addService()">حفظ الصيانة</button>
-<div id="serviceList"></div>
+<div class="heading"><span class="ico">🚘</span>بيانات السيارة</div>
+<div id="carSummary" class="sub">لم يتم تسجيل بيانات السيارة</div>
+<button class="btn primary" onclick="editCar()">تعديل بيانات السيارة</button>
 </div>
-
-<div class="card">
-<h3>📊 ملخص الحسابات</h3>
-<div class="item">إجمالي الدخل: <b class="gold" id="totalIncome">0</b></div>
-<div class="item">إجمالي المصروفات: <b class="gold" id="totalExpenses">0</b></div>
-<div class="item">الصافي: <b class="gold" id="net">0</b></div>
-</div>
-
+</section>
+<section id="fuels" class="page">
+<div class="card"><div class="heading"><span class="ico">⛽</span>التفويلات</div>
+<select class="field" id="fuelType"><option value="غاز">فولت غاز</option><option value="بنزين">فولت بنزين</option></select>
+<input class="field" id="fuelMeter" type="number" inputmode="decimal" placeholder="قراءة العداد بالكيلومتر">
+<input class="field" id="fuelCost" type="number" inputmode="decimal" placeholder="التكلفة بالجنيه">
+<input class="field" id="fuelQuantity" type="number" inputmode="decimal" placeholder="الكمية (اختياري)">
+<input class="field" id="fuelVolt" placeholder="الفولت (اختياري)">
+<input class="field" id="fuelDate" type="date">
+<button class="primary" onclick="saveFuel()">حفظ التفويلة</button></div>
+<div class="card"><div class="heading">سجل التفويلات</div><div id="allFuels"></div></div>
+</section>
+<section id="maintenance" class="page">
+<div class="card"><div class="heading"><span class="ico">🔧</span>الصيانة</div>
+<input class="field" id="serviceName" placeholder="نوع الصيانة أو الخدمة">
+<input class="field" id="serviceCost" type="number" inputmode="decimal" placeholder="التكلفة بالجنيه">
+<input class="field" id="serviceDate" type="date">
+<input class="field" id="serviceNote" placeholder="ملاحظات (اختياري)">
+<button class="primary" onclick="saveService()">حفظ الصيانة</button></div>
+<div class="card"><div class="heading">سجل الصيانة</div><div id="allServices"></div></div>
+</section>
+<section id="records" class="page">
+<div class="card"><div class="heading"><span class="ico">📋</span>سجل الدخل والمصروفات</div>
+<button class="btn" onclick="openMoneyForm('income')">＋ دخل</button> <button class="btn" onclick="openMoneyForm('expense')">＋ مصروف</button>
+<div id="allMoney"></div></div>
+</section>
+</main>
 <nav class="bottom">
-<button class="active" onclick="go('top')">🏠<br>الرئيسية</button>
-<button onclick="go('gasList')">⛽<br>التفويلات</button>
-<button onclick="go('serviceList')">🔧<br>الصيانة</button>
-<button onclick="go('moneyList')">📋<br>السجلات</button>
+<button class="active" data-page="home" onclick="go('home',this)"><span>⌂</span>الرئيسية</button>
+<button data-page="fuels" onclick="go('fuels',this)"><span>⛽</span>التفويلات</button>
+<button data-page="maintenance" onclick="go('maintenance',this)"><span>🔧</span>الصيانة</button>
+<button data-page="records" onclick="go('records',this)"><span>▤</span>السجلات</button>
 </nav>
-
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><h3 id="modalTitle">إضافة سجل</h3><div id="modalBody"></div><div class="modalbuttons"><button class="primary" onclick="saveModal()">حفظ</button><button class="btn" onclick="closeModal()">إلغاء</button></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const get=k=>JSON.parse(localStorage.getItem(k)||"[]");
-const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const money=n=>Number(n||0).toLocaleString("en-US")+" ج.م";
-const today=()=>new Date().toLocaleDateString("ar-EG");
-
-function saveCar(){
-localStorage.setItem("car",car.value);
-localStorage.setItem("plate",plate.value);
-render();
-alert("تم حفظ بيانات السيارة");
-}
-
-function addMoney(){
-let a=Number(amount.value);
-if(a<=0)return alert("اكتب مبلغ صحيح");
-let x=get("money");
-x.unshift({kind:kind.value,amount:a,note:note.value,date:today()});
-put("money",x);
-amount.value="";note.value="";
-render();
-}
-
-function addFuel(type){
-let meter=Number(type==="غاز"?gasMeter.value:petrolMeter.value);
-let cost=Number(type==="غاز"?gasCost.value:petrolCost.value);
-let liters=type==="بنزين"?petrolLiters.value:"";
-let volt=type==="غاز"?gasVolt.value:"";
-if(!meter||!cost)return alert("اكتب قراءة العداد والتكلفة");
-let x=get("fuel");
-x.unshift({type,meter,cost,liters,volt,date:today()});
-put("fuel",x);
-gasMeter.value="";gasCost.value="";gasVolt.value="";
-petrolMeter.value="";petrolCost.value="";petrolLiters.value="";
-render();
-}
-
-function addService(){
-if(!service.value)return alert("اكتب نوع الصيانة");
-let x=get("service");
-x.unshift({name:service.value,cost:Number(serviceCost.value||0),date:serviceDate.value||today()});
-put("service",x);
-service.value="";serviceCost.value="";serviceDate.value="";
-render();
-}
-
-function del(k,i){
-if(!confirm("متأكد من الحذف؟"))return;
-let x=get(k);x.splice(i,1);put(k,x);render();
-}
-
-function editMoney(i){
-let x=get("money"),v=x[i];
-let a=prompt("المبلغ الجديد",v.amount);
-if(a===null)return;
-let n=Number(a);
-if(n<=0)return alert("المبلغ غير صحيح");
-v.amount=n;
-v.note=prompt("البيان",v.note)??v.note;
-put("money",x);render();
-}
-
-function editFuel(i){
-let x=get("fuel"),v=x[i];
-let m=prompt("قراءة العداد",v.meter);
-if(m===null)return;
-let c=prompt("التكلفة",v.cost);
-if(c===null)return;
-v.meter=Number(m);v.cost=Number(c);
-put("fuel",x);render();
-}
-
-function editService(i){
-let x=get("service"),v=x[i];
-v.name=prompt("نوع الصيانة",v.name)??v.name;
-let c=prompt("التكلفة",v.cost);
-if(c!==null)v.cost=Number(c);
-put("service",x);render();
-}
-
-function calculateCycle(){
-let f=get("fuel");
-let type=prompt("اكتب نوع الدورة: غاز أو بنزين");
-if(!type)return;
-type=type.includes("غاز")?"غاز":"بنزين";
-let a=f.filter(v=>v.type===type).sort((x,y)=>y.meter-x.meter);
-let box=document.getElementById("cycleResult");
-box.classList.remove("hidden");
-if(a.length<2){box.innerHTML="سجل تفويلتين على الأقل من نفس النوع لحساب الدورة";return}
-let distance=Math.abs(a[0].meter-a[1].meter);
-box.innerHTML="نوع الوقود: "+type+"<br>المسافة بين التفويلتين: "+distance.toLocaleString("en-US")+" كم<br>تكلفة آخر تفويلة: "+money(a[0].cost);
-}
-
-function render(){
-let m=get("money"),f=get("fuel"),s=get("service");
-let inc=m.filter(v=>v.kind==="income"&&v.date===today()).reduce((a,v)=>a+v.amount,0);
-let exp=m.filter(v=>v.kind==="expense"&&v.date===today()).reduce((a,v)=>a+v.amount,0);
-income.textContent=money(inc);
-expenses.textContent=money(exp);
-let ti=m.filter(v=>v.kind==="income").reduce((a,v)=>a+v.amount,0);
-let te=m.filter(v=>v.kind==="expense").reduce((a,v)=>a+v.amount,0);
-totalIncome.textContent=money(ti);
-totalExpenses.textContent=money(te);
-net.textContent=money(ti-te);
-car.value=localStorage.getItem("car")||"";
-plate.value=localStorage.getItem("plate")||"";
-carInfo.textContent=(car.value||"لم يتم تسجيل السيارة")+" - "+plate.value;
-
-moneyList.innerHTML=m.map((v,i)=>`
-<div class="item"><div class="itemtext">${v.kind==="income"?"دخل":"مصروف"}: <b class="gold">${money(v.amount)}</b><br>${v.note||""}<br><span class="muted">${v.date}</span></div>
-<div class="actions"><button class="edit" onclick="editMoney(${i})">✎ تعديل</button><button class="del" onclick="del('money',${i})">حذف</button></div></div>`).join("")||"لا توجد عمليات";
-
-gasList.innerHTML=f.map((v,i)=>v.type==="غاز"?`
-<div class="item"><div class="itemtext">غاز - العداد: ${v.meter} كم<br>التكلفة: ${money(v.cost)} | الفولت: ${v.volt||"-"}<br><span class="muted">${v.date}</span></div>
-<div class="actions"><button class="edit" onclick="editFuel(${i})">✎ تعديل</button><button class="del" onclick="del('fuel',${i})">حذف</button></div></div>`:"").join("")||"لا توجد تفويلات غاز";
-
-petrolList.innerHTML=f.map((v,i)=>v.type==="بنزين"?`
-<div class="item"><div class="itemtext">بنزين - العداد: ${v.meter} كم<br>التكلفة: ${money(v.cost)} | الكمية: ${v.liters||"-"} لتر<br><span class="muted">${v.date}</span></div>
-<div class="actions"><button class="edit" onclick="editFuel(${i})">✎ تعديل</button><button class="del" onclick="del('fuel',${i})">حذف</button></div></div>`:"").join("")||"لا توجد تفويلات بنزين";
-
-serviceList.innerHTML=s.map((v,i)=>`
-<div class="item"><div class="itemtext">${v.name}<br>التكلفة: ${money(v.cost)}<br><span class="muted">${v.date}</span></div>
-<div class="actions"><button class="edit" onclick="editService(${i})">✎ تعديل</button><button class="del" onclick="del('service',${i})">حذف</button></div></div>`).join("")||"لا توجد صيانات";
-}
-
-function go(id){
-document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});
-}
+const $=id=>document.getElementById(id), read=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}, write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('ar-EG')+' ج.م';
+const today=()=>new Date().toLocaleDateString('ar-EG');
+const isoToday=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+let modalState=null,toastTimer;
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2200)}
+function notify(){toast('كل بياناتك محفوظة على هذا الجهاز')}
+function openQuickMenu(){let choice=prompt('اكتب رقم الاختيار:\n1- إضافة دخل\n2- إضافة مصروف\n3- إضافة تفويلة\n4- إضافة صيانة\n5- بيانات السيارة');if(choice==='1')openMoneyForm('income');else if(choice==='2')openMoneyForm('expense');else if(choice==='3')go('fuels');else if(choice==='4')go('maintenance');else if(choice==='5')editCar()}
+function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);render()}
+function openModal(title,body,state){modalState=state;$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalBack').classList.add('show')}
+function closeModal(){$('modalBack').classList.remove('show');modalState=null}
+function openMoneyForm(kind){openModal(kind==='income'?'إضافة دخل جديد':'إضافة مصروف جديد',`<select class="field" id="m_kind"><option value="income" ${kind==='income'?'selected':''}>دخل</option><option value="expense" ${kind==='expense'?'selected':''}>مصروف</option></select><input class="field" id="m_amount" type="number" inputmode="decimal" placeholder="المبلغ بالجنيه"><input class="field" id="m_note" placeholder="البيان / السبب"><input class="field" id="m_date" type="date" value="${isoToday()}">`,{type:'money'})}
+function openFuelForm(type){go('fuels');$('fuelType').value=type||'غاز';$('fuelMeter').focus()}
+function openServiceForm(){go('maintenance');$('serviceName').focus()}
+function saveFuel(){let meter=Number($('fuelMeter').value),cost=Number($('fuelCost').value);if(!(meter>0&&cost>0)){toast('اكتب قراءة العداد والتكلفة بشكل صحيح');return}let a=read('fuel');a.unshift({fuel:$('fuelType').value,meter,cost,liters:$('fuelQuantity').value,volt:$('fuelVolt').value,date:$('fuelDate').value||today()});write('fuel',a);['fuelMeter','fuelCost','fuelQuantity','fuelVolt'].forEach(id=>$(id).value='');$('fuelDate').value='';render();toast('تم حفظ التفويلة')}
+function saveService(){let name=$('serviceName').value.trim();if(!name){toast('اكتب نوع الصيانة');return}let a=read('service');a.unshift({name,cost:Number($('serviceCost').value||0),date:$('serviceDate').value||today(),note:$('serviceNote').value});write('service',a);['serviceName','serviceCost','serviceDate','serviceNote'].forEach(id=>$(id).value='');render();toast('تم حفظ الصيانة')}
+function editCar(){openModal('بيانات السيارة',`<input class="field" id="c_name" placeholder="اسم السيارة / الموديل" value="${esc(localStorage.getItem('car')||'')}"><input class="field" id="c_plate" placeholder="رقم السيارة" value="${esc(localStorage.getItem('plate')||'')}">`,{type:'car'})}
+function saveModal(){if(!modalState)return;let t=modalState.type;if(t==='car'){localStorage.setItem('car',$('c_name').value.trim());localStorage.setItem('plate',$('c_plate').value.trim());closeModal();render();toast('تم حفظ بيانات السيارة');return}
+if(t==='money'){let amount=Number($('m_amount').value);if(!(amount>0)){toast('اكتب مبلغ صحيح');return}let a=read('money');a.unshift({kind:$('m_kind').value,amount,note:$('m_note').value,date:$('m_date').value?new Date($('m_date').value+'T12:00:00').toLocaleDateString('ar-EG'):today()});write('money',a);closeModal();render();toast('تم حفظ العملية');return}
+let {kind,index}=modalState,key=kind==='fuel'?'fuel':kind==='service'?'service':'money',a=read(key),x=a[index];if(!x)return;
+if(kind==='money'){let amount=Number($('e_amount').value);if(!(amount>0)){toast('المبلغ غير صحيح');return}x.kind=$('e_kind').value;x.amount=amount;x.note=$('e_note').value;x.date=$('e_date').value||x.date}
+if(kind==='fuel'){let meter=Number($('e_meter').value),cost=Number($('e_cost').value);if(!(meter>0&&cost>0)){toast('راجع العداد والتكلفة');return}x.fuel=$('e_fuel').value;x.meter=meter;x.cost=cost;x.liters=$('e_quantity').value;x.volt=$('e_volt').value;x.date=$('e_date').value||x.date}
+if(kind==='service'){x.name=$('e_name').value.trim();if(!x.name){toast('اكتب نوع الصيانة');return}x.cost=Number($('e_cost').value||0);x.date=$('e_date').value||x.date;x.note=$('e_note').value}
+a[index]=x;write(key,a);closeModal();render();toast('تم حفظ التعديل')}
+function editItem(kind,index){let key=kind==='fuel'?'fuel':kind==='service'?'service':'money',x=read(key)[index];if(!x)return;let body='';
+if(kind==='money')body=`<select class="field" id="e_kind"><option value="income" ${x.kind==='income'?'selected':''}>دخل</option><option value="expense" ${x.kind==='expense'?'selected':''}>مصروف</option></select><input class="field" id="e_amount" type="number" value="${esc(x.amount)}" placeholder="المبلغ"><input class="field" id="e_note" value="${esc(x.note)}" placeholder="البيان"><input class="field" id="e_date" value="${esc(x.date)}" placeholder="التاريخ">`;
+if(kind==='fuel')body=`<select class="field" id="e_fuel"><option value="غاز" ${x.fuel==='غاز'?'selected':''}>غاز</option><option value="بنزين" ${x.fuel==='بنزين'?'selected':''}>بنزين</option></select><input class="field" id="e_meter" type="number" value="${esc(x.meter)}" placeholder="العداد"><input class="field" id="e_cost" type="number" value="${esc(x.cost)}" placeholder="التكلفة"><input class="field" id="e_quantity" type="number" value="${esc(x.liters)}" placeholder="الكمية"><input class="field" id="e_volt" value="${esc(x.volt)}" placeholder="الفولت"><input class="field" id="e_date" value="${esc(x.date)}" placeholder="التاريخ">`;
+if(kind==='service')body=`<input class="field" id="e_name" value="${esc(x.name)}" placeholder="نوع الصيانة"><input class="field" id="e_cost" type="number" value="${esc(x.cost)}" placeholder="التكلفة"><input class="field" id="e_note" value="${esc(x.note)}" placeholder="ملاحظات"><input class="field" id="e_date" value="${esc(x.date)}" placeholder="التاريخ">`;
+openModal('تعديل السجل',body,{type:'edit',kind,index})}
+function deleteItem(kind,index){if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;let key=kind==='fuel'?'fuel':kind==='service'?'service':'money',a=read(key);a.splice(index,1);write(key,a);render();toast('تم الحذف')}
+function card(title,details,date,kind,index){return `<div class="entry"><div class="entrytitle">${title}</div><div class="entrydetails">${details}</div><div class="entrydate">${esc(date||'')}</div><div class="entryactions"><button class="btn" onclick="editItem('${kind}',${index})">✎ تعديل</button><button class="btn danger" onclick="deleteItem('${kind}',${index})">▤ حذف</button></div></div>`}
+function compact(title,details,date,kind,index){return `<div class="rowitem"><div class="rowmain">${title} - ${details}</div><div class="rowmeta">${esc(date||'')}</div><div class="rowactions"><button class="btn" onclick="editItem('${kind}',${index})">✎ تعديل</button><button class="btn danger" onclick="deleteItem('${kind}',${index})">▤ حذف</button></div></div>`}
+function render(){let m=read('money'),f=read('fuel'),s=read('service'),d=today();let inc=m.filter(x=>x.kind==='income'&&x.date===d).reduce((v,x)=>v+Number(x.amount||0),0);$('todayIncome').textContent=money(inc);
+let gas=f.map((x,i)=>({x,i})).filter(o=>o.x.fuel==='غاز'),pet=f.map((x,i)=>({x,i})).filter(o=>o.x.fuel==='بنزين');
+const fuelDetails=x=>`عداد ${esc(x.meter)} كم | ${money(x.cost)}${x.liters?' | كمية '+esc(x.liters):''}${x.volt?' | فولت '+esc(x.volt):''}`;
+$('homeGas').innerHTML=gas.length?gas.slice(0,2).map(o=>compact('فولت غاز',fuelDetails(o.x),o.x.date,'fuel',o.i)).join(''):'<div class="empty">لا توجد تفويلات غاز مسجلة</div>';
+$('homePetrol').innerHTML=pet.length?pet.slice(0,2).map(o=>compact('فولت بنزين',fuelDetails(o.x),o.x.date,'fuel',o.i)).join(''):'<div class="empty">لا توجد تفويلات بنزين مسجلة</div>';
+let ex=m.map((x,i)=>({x,i})).filter(o=>o.x.kind==='expense'&&o.x.date===d);$('homeExpenses').innerHTML=ex.length?ex.slice(0,3).map(o=>compact(esc(o.x.note||'مصروف'),money(o.x.amount),o.x.date,'money',o.i)).join(''):'<div class="empty">لا توجد مصاريف مسجلة اليوم</div>';
+$('homeServices').innerHTML=s.length?s.slice(0,3).map((x)=>{let i=s.indexOf(x);return compact(esc(x.name),money(x.cost),x.date,'service',i)}).join(''):'<div class="empty">لا توجد صيانات مسجلة</div>';
+$('carSummary').textContent=(localStorage.getItem('car')||'اسم السيارة غير مسجل')+' | '+(localStorage.getItem('plate')||'رقم السيارة غير مسجل');$('brandTitle').textContent='عربيتي - '+(localStorage.getItem('car')||'سيارتي');
+$('allFuels').innerHTML=f.length?f.map((x,i)=>card('فولت '+esc(x.fuel),fuelDetails(x),x.date,'fuel',i)).join(''):'<div class="empty">لا توجد تفويلات حتى الآن</div>';
+$('allServices').innerHTML=s.length?s.map((x,i)=>card(esc(x.name),money(x.cost)+(x.note?' | '+esc(x.note):''),x.date,'service',i)).join(''):'<div class="empty">لا توجد صيانات</div>';
+$('allMoney').innerHTML=m.length?m.map((x,i)=>card(x.kind==='income'?'دخل':'مصروف',money(x.amount)+' | '+esc(x.note||'بدون بيان'),x.date,'money',i)).join(''):'<div class="empty">لا توجد عمليات</div>'}
+function editLatestIncome(){let m=read('money'),i=m.findIndex(x=>x.kind==='income'&&x.date===today());if(i<0){toast('لا يوجد دخل مسجل اليوم لتعديله');return}editItem('money',i)}
+function deleteLatestIncome(){let m=read('money'),i=m.findIndex(x=>x.kind==='income'&&x.date===today());if(i<0){toast('لا يوجد دخل مسجل اليوم لحذفه');return}deleteItem('money',i)}
+function calculateCycle(){let type=$('cycleType').value,a=read('fuel').filter(x=>x.fuel===type).sort((x,y)=>{let dx=Date.parse(x.date)||0,dy=Date.parse(y.date)||0;return dy-dx});if(a.length<2){$('cycleResult').innerHTML='<div class="cycle">سجّل تفويلتين من '+type+' على الأقل لحساب الدورة.</div>';return}let newest=a[0],older=a[1],dist=Number(newest.meter)-Number(older.meter),cost=Number(newest.cost);$('cycleResult').innerHTML=`<div class="cycle">نوع الوقود: ${esc(type)}<br>المسافة بين التفويلتين: <b>${dist>0?dist.toLocaleString('ar-EG')+' كم':'راجع قراءات العداد'}</b><br>تكلفة آخر تفويلة: ${money(cost)}<br>تكلفة الوقود لكل كيلومتر: ${dist>0?(cost/dist).toFixed(2)+' ج.م/كم':'—'}</div>`}
 render();
 </script>
 </body>
