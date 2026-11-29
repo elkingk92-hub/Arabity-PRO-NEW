@@ -1,25 +1,13 @@
-# عربيتي PRO — Android project
+# عربيتي PRO
 
-This is the complete Android project, arranged with the required `app/` directory.
+تطبيق Android لإدارة السيارة والدخل والتفويلات والمصروفات والصيانة.
 
-## Build on GitHub Actions
+## البناء
+يتم البناء تلقائياً عبر GitHub Actions عند رفع التغييرات إلى فرع `main` أو من تبويب Actions عبر `workflow_dispatch`.
 
-1. Upload the **contents** of this ZIP to the root of a GitHub repository on the `main` branch.
-2. Open the repository's **Actions** tab.
-3. A push to `main` starts the workflow automatically. You can also open **Build Android APK** and choose **Run workflow**.
-4. When the run succeeds, open the run and download the artifact named `Arabity-PRO-debug-apk`.
+ملف APK الناتج: `app/build/outputs/apk/debug/app-debug.apk`
 
-The workflow installs Gradle 8.9 directly, so this project does not need a `gradlew` file or `gradle/wrapper` directory.
-
-## Required project layout
-
-- `build.gradle`
-- `settings.gradle`
-- `gradle.properties`
-- `app/build.gradle`
-- `app/src/main/AndroidManifest.xml`
-- `app/src/main/java/com/arabitypro/app/MainActivity.java`
-- `app/src/main/assets/index.html`
-- `.github/workflows/build.yml`
-
-The app is a WebView-based Android shell that loads the Arabic interface from `app/src/main/assets/index.html`.
+## ملاحظات
+- الواجهة عربية RTL وباللونين الأسود والذهبي.
+- البيانات تحفظ محلياً على نفس الجهاز باستخدام LocalStorage داخل WebView.
+- يفضل الاحتفاظ بنسخة احتياطية من بيانات الهاتف؛ حذف بيانات التطبيق قد يحذف السجلات.
