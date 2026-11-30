@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -15,13 +16,39 @@ button,input,select{font:inherit}button{cursor:pointer}
 .hero{padding:12px 14px;text-align:center}.eyebrow{display:block;text-align:right}.pill{display:inline-block;background:var(--gold);color:#161616;border-radius:6px;padding:4px 8px;font-weight:bold;font-size:12px}.amount{font-size:39px;font-weight:900;color:var(--gold);margin:6px 0 10px;border-bottom:1px solid #45464b;padding-bottom:9px}
 .actions{display:flex;justify-content:center;gap:9px}.btn{background:transparent;border:1px solid var(--gold2);color:var(--gold);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:bold;min-height:35px}.btn:active,.primary:active{transform:scale(.98)}.primary{width:100%;background:var(--gold);color:#171717;border:0;border-radius:9px;padding:12px;font-weight:900;font-size:16px;min-height:44px}.danger{border-color:#945050;color:#ff9a9a}
 .heading{display:flex;align-items:center;justify-content:center;position:relative;margin:0 0 8px;font-size:20px;font-weight:900}.heading .ico{position:absolute;right:0;color:var(--gold);font-size:23px}.sub{font-size:13px;color:#e0e0e2;line-height:1.8;text-align:center}
-.rowitem{border-top:1px solid #383a41;padding:9px 0 1px;margin-top:8px}.rowitem:first-child{border-top:0}.rowmain{font-size:14px;font-weight:bold;line-height:1.8}.rowmeta{font-size:11px;color:var(--muted);margin-top:3px}.rowactions{display:flex;gap:7px;justify-content:flex-start;margin-top:7px}.rowactions .btn{min-width:75px;padding:5px 9px}
+
+/* ترتيب سجلات الشاشة الرئيسية */
+.rowitem{
+ direction:ltr;
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ align-items:center;
+ gap:8px;
+ border-top:1px solid #383a41;
+ padding:12px 0;
+ margin-top:8px;
+}
+.rowcontent{direction:rtl;text-align:right;min-width:0}
+.rowmain{font-size:14px;font-weight:bold;line-height:1.8}
+.rowmeta{font-size:11px;color:var(--muted);margin-top:3px}
+.rowactions{
+ display:flex;
+ flex-direction:row;
+ gap:5px;
+ justify-content:flex-end;
+ align-items:center;
+ margin:0;
+ direction:ltr;
+}
+.rowactions .btn{min-width:65px;padding:5px 7px;font-size:12px}
+
 .entry{background:var(--panel2);border:1px solid #343640;border-radius:11px;padding:11px;margin:8px 0}.entrytitle{font-weight:bold;font-size:14px;line-height:1.7}.entrydetails{font-size:12px;line-height:1.9;color:#ddd}.entrydate{font-size:11px;color:var(--muted);margin-top:4px}.entryactions{display:flex;gap:8px;margin-top:9px}.entryactions .btn{flex:1}
 .empty{text-align:center;color:var(--muted);font-size:13px;padding:13px}.field{width:100%;background:#292b31;color:white;border:1px solid #494b53;border-radius:9px;padding:12px;margin:5px 0;min-height:44px;outline:none}.field:focus{border-color:var(--gold)}.field::placeholder{color:#a3a4aa}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bottom{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#191a20;border-top:1px solid #383a40;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
 .bottom button{background:none;border:0;color:#b8b9bf;font-size:12px;padding:4px 1px;display:flex;flex-direction:column;align-items:center;gap:3px}.bottom button span{font-size:21px}.bottom button.active{color:var(--gold);font-weight:bold}
 .page{display:none}.page.active{display:block}.modalback{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:flex-end;justify-content:center;padding:10px}.modalback.show{display:flex}.modal{width:100%;max-width:620px;max-height:88vh;overflow:auto;background:#202229;border:1px solid #555;border-radius:17px;padding:16px}.modal h3{margin:0 0 10px;color:var(--gold);font-size:19px}.modalbuttons{display:flex;gap:8px;margin-top:9px}.modalbuttons button{flex:1}.toast{display:none;position:fixed;top:75px;left:50%;transform:translateX(-50%);z-index:50;background:#292b31;border:1px solid var(--gold2);border-radius:9px;padding:10px 15px;font-size:13px;max-width:90%;text-align:center}
 .cycle{background:#25251f;border:1px solid #665522;border-radius:10px;padding:11px;margin-top:9px;font-size:13px;line-height:2}
+@media(max-width:380px){.rowactions{gap:3px}.rowactions .btn{min-width:58px;padding:5px 5px;font-size:11px}.rowmain{font-size:12px}}
 @media(min-width:560px){.wrap{padding:0 18px}.amount{font-size:43px}}
 </style>
 </head>
@@ -138,7 +165,18 @@ if(kind==='service')body=`<input class="field" id="e_name" value="${esc(x.name)}
 openModal('تعديل السجل',body,{type:'edit',kind,index})}
 function deleteItem(kind,index){if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;let key=kind==='fuel'?'fuel':kind==='service'?'service':'money',a=read(key);a.splice(index,1);write(key,a);render();toast('تم الحذف')}
 function card(title,details,date,kind,index){return `<div class="entry"><div class="entrytitle">${title}</div><div class="entrydetails">${details}</div><div class="entrydate">${esc(date||'')}</div><div class="entryactions"><button class="btn" onclick="editItem('${kind}',${index})">✎ تعديل</button><button class="btn danger" onclick="deleteItem('${kind}',${index})">▤ حذف</button></div></div>`}
-function compact(title,details,date,kind,index){return `<div class="rowitem"><div class="rowmain">${title} - ${details}</div><div class="rowmeta">${esc(date||'')}</div><div class="rowactions"><button class="btn" onclick="editItem('${kind}',${index})">✎ تعديل</button><button class="btn danger" onclick="deleteItem('${kind}',${index})">▤ حذف</button></div></div>`}
+function compact(title,details,date,kind,index){
+return `<div class="rowitem">
+<div class="rowcontent">
+<div class="rowmain">${title} - ${details}</div>
+<div class="rowmeta">${esc(date||'')}</div>
+</div>
+<div class="rowactions">
+<button class="btn" onclick="editItem('${kind}',${index})">✎ تعديل</button>
+<button class="btn danger" onclick="deleteItem('${kind}',${index})">▤ حذف</button>
+</div>
+</div>`;
+}
 function render(){let m=read('money'),f=read('fuel'),s=read('service'),d=today();let inc=m.filter(x=>x.kind==='income'&&x.date===d).reduce((v,x)=>v+Number(x.amount||0),0);$('todayIncome').textContent=money(inc);
 let gas=f.map((x,i)=>({x,i})).filter(o=>o.x.fuel==='غاز'),pet=f.map((x,i)=>({x,i})).filter(o=>o.x.fuel==='بنزين');
 const fuelDetails=x=>`عداد ${esc(x.meter)} كم | ${money(x.cost)}${x.liters?' | كمية '+esc(x.liters):''}${x.volt?' | فولت '+esc(x.volt):''}`;
